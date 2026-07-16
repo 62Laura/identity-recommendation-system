@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+*.DS_Store
+
+# Keep placeholder/generated data out of git history if you regenerate locally,
+# but the assignment wants these committed as deliverables -- so by default
+# we do NOT ignore data/*.csv, data/images/, data/audio/, or models/*.pkl.
+# Uncomment below only if your repo gets too large for GitHub's limits:
+# models/*.pkl
