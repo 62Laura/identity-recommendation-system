@@ -108,8 +108,8 @@ def full_flow(image_path, audio_path, customer_id):
 def canned_demo(kind: str):
     if kind == "authorized":
         member = "member_1"
-        image_path = IMG_DIR / member / "neutral.jpg"
-        audio_path = AUDIO_DIR / member / "phrase1.wav"
+        image_path = next((IMG_DIR / member).glob("neutral.*"))
+        audio_path = next((AUDIO_DIR / member).glob("phrase1.*"))
         print(f"Running AUTHORIZED demo for '{member}'")
         full_flow(image_path, audio_path, customer_id=1)
     else:
