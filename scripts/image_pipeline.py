@@ -54,12 +54,14 @@ def make_placeholder_face(save_path: Path, seed: int, expression: str):
 
 
 def ensure_placeholder_data(members):
+    exts = [".jpg", ".jpeg", ".png", ".JPG", ".JPEG", ".PNG"]
     for member in members:
         folder = IMG_DIR / member
         folder.mkdir(parents=True, exist_ok=True)
-        for i, expr in enumerate(EXPRESSIONS):
-            path = folder / f"{expr}.jpg"
-            if not path.exists():
+        for expr in EXPRESSIONS:
+            already_have = any((folder / f"{expr}{e}").exists() for e in exts)
+            if not already_have:
+                path = folder / f"{expr}.jpg"
                 make_placeholder_face(path, seed=hash(member + expr) % (2**31), expression=expr)
 
     unauth_folder = IMG_DIR / "_unauthorized"
@@ -115,10 +117,12 @@ def build_image_features(members):
     rows = []
 
     all_people = members + ["_unauthorized"]
+    exts = ["*.jpg", "*.jpeg", "*.png", "*.JPG", "*.JPEG", "*.PNG"]
     for person in all_people:
         folder = IMG_DIR / person
-        for img_path in sorted(folder.glob("*.jpg")):
-            expr = img_path.stem
+        img_paths = sorted({p for ext in exts for p in folder.glob(ext)})
+        for img_path in img_paths:
+            expr = img_path.stem.lower()
             base_img = cv2.imread(str(img_path))
             if base_img is None:
                 continue
@@ -142,6 +146,5 @@ def build_image_features(members):
 
 
 if __name__ == "__main__":
-    # EDIT this list to your real team member names
-    MEMBERS = ["member_1", "member_2", "member_3"]
+    MEMBERS = ["member_1", "member_2", "member_3", "member_4"]
     build_image_features(MEMBERS)
